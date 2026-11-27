@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#183B30"/>
+  <circle cx="200" cy="200" r="184" stroke="#C5A46D" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="200" cy="200" r="158" stroke="#C5A46D" stroke-opacity="0.25" stroke-width="1"/>
+  <path d="M200 68 C158 68 128 102 128 144 C128 186 158 214 200 214 C242 214 272 186 272 144 C272 102 242 68 200 68 Z" fill="#102A22" stroke="#C5A46D" stroke-width="2"/>
+  <path d="M172 118 Q200 96 228 118" stroke="#C5A46D" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="200" cy="96" r="6" fill="#C5A46D"/>
+  <path d="M104 344 C112 272 152 240 200 240 C248 240 288 272 296 344" fill="#102A22" stroke="#C5A46D" stroke-width="2"/>
+  <path d="M150 264 L200 296 L250 264" stroke="#C5A46D" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="200" y="376" text-anchor="middle" fill="#C5A46D" font-family="Georgia, serif" font-size="13" letter-spacing="3">SEMAR · PLACEHOLDER</text>
+</svg>

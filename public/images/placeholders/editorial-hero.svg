@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#102A22"/>
+  <rect x="28" y="28" width="1144" height="694" rx="16" stroke="#C5A46D" stroke-opacity="0.35" stroke-width="1.5"/>
+  <g stroke="#C5A46D" stroke-opacity="0.12" stroke-width="1">
+    <circle cx="600" cy="375" r="280"/>
+    <circle cx="600" cy="375" r="210"/>
+    <circle cx="600" cy="375" r="140"/>
+  </g>
+  <path d="M600 105 C640 190 735 280 780 415 C805 490 770 570 725 605 L475 605 C430 570 395 490 420 415 C465 280 560 190 600 105 Z" fill="#183B30" stroke="#C5A46D" stroke-width="2.5"/>
+  <path d="M600 140 L600 580 M520 550 Q600 420 680 550 M490 470 Q600 350 710 470 M535 370 Q600 280 665 370" stroke="#C5A46D" stroke-opacity="0.65" stroke-width="1.6"/>
+  <path d="M360 605 L840 605" stroke="#C5A46D" stroke-width="2"/>
+  <text x="600" y="655" text-anchor="middle" fill="#F3EBDD" font-family="Georgia, serif" font-size="22" letter-spacing="5">KARANG TARUNA SEMAR · ARSIP EDITORIAL</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#F3EBDD"/>
+  <rect x="28" y="28" width="1144" height="694" rx="16" stroke="#183B30" stroke-opacity="0.25" stroke-width="1.5"/>
+  <circle cx="470" cy="360" r="130" fill="#183B30" fill-opacity="0.08" stroke="#183B30" stroke-width="2"/>
+  <circle cx="730" cy="360" r="130" fill="#C5A46D" fill-opacity="0.16" stroke="#C5A46D" stroke-width="2"/>
+  <circle cx="600" cy="360" r="65" fill="#183B30" stroke="#C5A46D" stroke-width="2"/>
+  <path d="M575 360 L595 380 L630 340" stroke="#C5A46D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="590" text-anchor="middle" fill="#183B30" font-family="Georgia, serif" font-size="22" letter-spacing="4">PENGABDIAN MASYARAKAT · PLACEHOLDER</text>
+</svg>

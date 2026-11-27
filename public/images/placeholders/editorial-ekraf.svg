@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#F3EBDD"/>
+  <rect x="30" y="30" width="1140" height="690" rx="16" stroke="#C5A46D" stroke-width="1.5"/>
+  <rect x="360" y="190" width="480" height="310" rx="14" fill="#183B30" stroke="#C5A46D" stroke-width="2"/>
+  <path d="M440 285 H760 M440 345 H700 M440 405 H620" stroke="#C5A46D" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="745" cy="405" r="28" fill="#C5A46D"/>
+  <text x="600" y="595" text-anchor="middle" fill="#183B30" font-family="Georgia, serif" font-size="22" letter-spacing="4">EKONOMI KREATIF &amp; UMKM · PLACEHOLDER</text>
+</svg>

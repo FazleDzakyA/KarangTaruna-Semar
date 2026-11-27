@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#183B30"/>
+  <rect x="28" y="28" width="1144" height="694" rx="16" stroke="#C5A46D" stroke-opacity="0.4" stroke-width="1.5"/>
+  <path d="M220 530 L600 210 L980 530" stroke="#C5A46D" stroke-width="3"/>
+  <path d="M320 530 L600 290 L880 530" stroke="#C5A46D" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle cx="600" cy="420" r="90" fill="#102A22" stroke="#C5A46D" stroke-width="2"/>
+  <path d="M560 420 Q600 365 640 420 Q600 475 560 420 Z" stroke="#C5A46D" stroke-width="1.8"/>
+  <line x1="200" y1="585" x2="1000" y2="585" stroke="#C5A46D" stroke-opacity="0.4" stroke-width="1.5"/>
+  <text x="600" y="645" text-anchor="middle" fill="#F3EBDD" font-family="Georgia, serif" font-size="22" letter-spacing="4">SENI &amp; BUDAYA JAWA · PLACEHOLDER</text>
+</svg>
