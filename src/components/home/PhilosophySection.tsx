@@ -1,6 +1,6 @@
 import React from "react";
+import Image from "next/image";
 import { SectionHeading } from "@/components/heritage/SectionHeading";
-import { SemarEmblem } from "@/components/heritage/SemarEmblem";
 import {
   FadeInSection,
   StaggerGrid,
@@ -15,34 +15,30 @@ export function PhilosophySection({ org }: { org: OrganizationProfile }) {
       title: "Semar",
       subtitle: "Kebijaksanaan dan Pengayoman",
       body: org.philosophy_semar,
-      icon: <SemarEmblem size={54} variant="gold" />,
+      visual: (
+        <div className="relative h-16 w-16 rounded-full overflow-hidden border-2 border-gold shadow-md bg-parchment">
+          <Image
+            src="/images/heritage/semar-wayang.jpg"
+            alt="Wayang Kulit Semar"
+            fill
+            className="object-cover"
+          />
+        </div>
+      ),
     },
     {
       number: "02",
       title: "Gunungan",
       subtitle: "Perjalanan dan Kehidupan",
       body: org.philosophy_gunungan,
-      icon: (
-        <div className="h-[54px] w-[54px] rounded-full bg-deep-forest border border-gold/50 flex items-center justify-center">
-          <svg
-            width="30"
-            height="36"
-            viewBox="0 0 30 36"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M15 2C18 8 24 14 26 23C27 28 24 31 21 32H9C6 31 3 28 4 23C6 14 12 8 15 2Z"
-              stroke="#C5A46D"
-              strokeWidth="1.6"
-              fill="#183B30"
-            />
-            <path
-              d="M15 7V31M10 24Q15 17 20 24"
-              stroke="#C5A46D"
-              strokeWidth="1.2"
-            />
-          </svg>
+      visual: (
+        <div className="relative h-16 w-16 rounded-full overflow-hidden border-2 border-gold shadow-md bg-warm-white">
+          <Image
+            src="/images/heritage/gunungan-wayang.jpg"
+            alt="Gunungan Wayang Jawa"
+            fill
+            className="object-contain p-1"
+          />
         </div>
       ),
     },
@@ -51,11 +47,11 @@ export function PhilosophySection({ org }: { org: OrganizationProfile }) {
       title: "Joglo",
       subtitle: "Kebersamaan dan Ruang Masyarakat",
       body: org.philosophy_joglo,
-      icon: (
-        <div className="h-[54px] w-[54px] rounded-full bg-deep-forest border border-gold/50 flex items-center justify-center">
+      visual: (
+        <div className="h-16 w-16 rounded-full bg-deep-forest border-2 border-gold shadow-md flex items-center justify-center">
           <svg
-            width="34"
-            height="34"
+            width="36"
+            height="36"
             viewBox="0 0 36 36"
             fill="none"
             aria-hidden="true"
@@ -96,7 +92,7 @@ export function PhilosophySection({ org }: { org: OrganizationProfile }) {
               <article className="h-full rounded-2xl bg-warm-white border border-gold/35 p-7 sm:p-8 shadow-sm hover:border-gold hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    {pillar.icon}
+                    {pillar.visual}
                     <span className="font-serif text-3xl font-bold text-gold/35">
                       {pillar.number}
                     </span>

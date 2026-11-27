@@ -11,9 +11,196 @@ interface GununganDecorationProps {
 }
 
 /**
- * Ilustrasi Gunungan (Kayon) Wayang Kulit Jawa —
- * Simetris, berukir tatah sungging, bermotif Pohon Kalpataru dan Gapura Joglo.
+ * Ilustrasi Triple Gunungan (Kayon) Wayang Kulit Jawa —
+ * Terinspirasi dari komposisi simetris 3 Gunungan: dua kayon bayangan keemasan
+ * mengapit Gunungan utama berukir sulur ukel, pohon hayat, dan gapura Joglo berteralis berlian.
  */
+function SingleGununganPaths({
+  goldFill,
+  darkFill,
+}: {
+  goldFill: string;
+  darkFill: string;
+}) {
+  return (
+    <g>
+      {/* Outer Kayon Silhouette */}
+      <path
+        d="M230 22
+           C252 68, 282 118, 312 168
+           C342 218, 376 266, 388 322
+           C398 370, 384 414, 356 446
+           C342 462, 344 486, 336 502
+           C328 514, 308 518, 282 518
+           L178 518
+           C152 518, 132 514, 124 502
+           C116 486, 118 462, 104 446
+           C76 414, 62 370, 72 322
+           C84 266, 118 218, 148 168
+           C178 118, 208 68, 230 22 Z"
+        fill={darkFill}
+        stroke={goldFill}
+        strokeWidth="3.5"
+      />
+
+      {/* Inner Gold Frame */}
+      <path
+        d="M230 40
+           C250 84, 278 130, 306 178
+           C334 226, 366 272, 376 324
+           C384 366, 372 406, 346 436
+           C334 450, 336 476, 328 494
+           C322 504, 304 508, 280 508
+           L180 508
+           C156 508, 138 504, 132 494
+           C124 476, 126 450, 114 436
+           C88 406, 76 366, 84 324
+           C94 272, 126 226, 154 178
+           C182 130, 210 84, 230 40 Z"
+        fill="none"
+        stroke={goldFill}
+        strokeWidth="2.2"
+      />
+
+      {/* Central Kalpataru Trunk & Medallion */}
+      <path
+        d="M222 332 L224 146 L230 132 L236 146 L238 332 Z"
+        fill={goldFill}
+      />
+      <circle cx="230" cy="144" r="11" fill={darkFill} stroke={goldFill} strokeWidth="3.2" />
+      <circle cx="230" cy="144" r="4.5" fill={goldFill} />
+
+      {/* Intricate Symmetrical Ukel Scrollwork — Tier 1 (Apex) */}
+      <path
+        d="M230 74 C216 84, 214 98, 224 104 C230 107, 230 98, 224 96
+           M230 74 C244 84, 246 98, 236 104 C230 107, 230 98, 236 96"
+        stroke={goldFill}
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path
+        d="M228 106 C204 108, 194 126, 206 136 C214 142, 222 134, 216 128
+           M232 106 C256 108, 266 126, 254 136 C246 142, 238 134, 244 128"
+        stroke={goldFill}
+        strokeWidth="3"
+        strokeLinecap="round"
+        fill="none"
+      />
+
+      {/* Intricate Symmetrical Ukel Scrollwork — Tier 2 */}
+      <path
+        d="M225 168 C192 152, 166 174, 178 196 C188 212, 210 202, 202 188 C196 178, 184 184, 188 192
+           M235 168 C268 152, 294 174, 282 196 C272 212, 250 202, 258 188 C264 178, 276 184, 272 192"
+        stroke={goldFill}
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        fill="none"
+      />
+
+      {/* Intricate Symmetrical Ukel Scrollwork — Tier 3 (Wide Canopy) */}
+      <path
+        d="M224 218 C178 196, 134 226, 148 258 C158 280, 188 272, 184 252 C180 238, 162 242, 166 254
+           M236 218 C282 196, 326 226, 312 258 C302 280, 272 272, 276 252 C280 238, 298 242, 294 254"
+        stroke={goldFill}
+        strokeWidth="3.4"
+        strokeLinecap="round"
+        fill="none"
+      />
+
+      {/* Outer Canopy Foliage Curls */}
+      <path
+        d="M150 278 C118 266, 94 294, 108 320 C118 338, 142 330, 136 314
+           M310 278 C342 266, 366 294, 352 320 C342 338, 318 330, 324 314"
+        stroke={goldFill}
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path
+        d="M224 268 C184 258, 162 292, 182 314 C194 326, 212 316, 206 302
+           M236 268 C276 258, 298 292, 278 314 C266 326, 248 316, 254 302"
+        stroke={goldFill}
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        fill="none"
+      />
+
+      {/* Symmetrical Guardian Wings & Medallions Above Joglo Roof */}
+      <path
+        d="M174 332 C142 314, 106 326, 98 358 C122 356, 148 352, 174 358 Z
+           M286 332 C318 314, 354 326, 362 358 C338 356, 312 352, 286 358 Z"
+        fill={goldFill}
+        fillOpacity="0.24"
+        stroke={goldFill}
+        strokeWidth="2.4"
+      />
+      <circle cx="146" cy="342" r="10" fill={darkFill} stroke={goldFill} strokeWidth="2.6" />
+      <circle cx="146" cy="342" r="4" fill={goldFill} />
+      <circle cx="314" cy="342" r="10" fill={darkFill} stroke={goldFill} strokeWidth="2.6" />
+      <circle cx="314" cy="342" r="4" fill={goldFill} />
+
+      {/* Traditional Joglo Stepped Roof */}
+      <path
+        d="M152 396 L230 330 L308 396 Z"
+        fill={darkFill}
+        stroke={goldFill}
+        strokeWidth="2.8"
+      />
+      <line x1="176" y1="376" x2="284" y2="376" stroke={goldFill} strokeWidth="2.2" />
+      <line x1="194" y1="360" x2="266" y2="360" stroke={goldFill} strokeWidth="2.2" />
+      <line x1="210" y1="346" x2="250" y2="346" stroke={goldFill} strokeWidth="2.2" />
+
+      {/* Joglo Pavilion Lattice Base (Diamond Teralis) */}
+      <rect
+        x="162"
+        y="398"
+        width="136"
+        height="58"
+        fill={darkFill}
+        stroke={goldFill}
+        strokeWidth="2.6"
+      />
+      {/* Pillars & Diamond Motifs */}
+      <line x1="184" y1="398" x2="184" y2="456" stroke={goldFill} strokeWidth="2.4" />
+      <line x1="276" y1="398" x2="276" y2="456" stroke={goldFill} strokeWidth="2.4" />
+      <path
+        d="M198 398 L214 427 L198 456 L184 427 Z
+           M230 398 L246 427 L230 456 L214 427 Z
+           M262 398 L276 427 L262 456 L246 427 Z"
+        stroke={goldFill}
+        strokeWidth="2.2"
+        fill="none"
+      />
+
+      {/* Base Lower Scroll Wings */}
+      <path
+        d="M162 426 C132 418, 114 440, 128 458 C138 470, 156 462, 152 448
+           M298 426 C328 418, 346 440, 332 458 C322 470, 304 462, 308 448"
+        stroke={goldFill}
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        fill="none"
+      />
+
+      {/* Stepped Lemahan Pedestal */}
+      <rect x="148" y="462" width="164" height="12" rx="2" fill={darkFill} stroke={goldFill} strokeWidth="2.2" />
+      <rect x="136" y="478" width="188" height="14" rx="2" fill={darkFill} stroke={goldFill} strokeWidth="2.2" />
+      <line x1="142" y1="500" x2="318" y2="500" stroke={goldFill} strokeWidth="2.4" />
+
+      {/* Handle / Gapit */}
+      <rect
+        x="223"
+        y="518"
+        width="14"
+        height="48"
+        rx="6"
+        fill={goldFill}
+      />
+    </g>
+  );
+}
+
 export function GununganDecoration({
   className,
   animate = true,
@@ -21,281 +208,60 @@ export function GununganDecoration({
 }: GununganDecorationProps) {
   return (
     <motion.div
-      initial={animate ? { opacity: 0, y: 18, scale: 0.97 } : false}
+      initial={animate ? { opacity: 0, y: 20, scale: 0.97 } : false}
       animate={animate ? { opacity: 1, y: 0, scale: 1 } : undefined}
-      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
       className={cn("relative select-none", className)}
     >
-      {/* Subtle Ambient Aura */}
+      {/* Ambient Golden Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-gold/10 blur-3xl"
+        className="pointer-events-none absolute inset-4 -z-10 rounded-full bg-gold/15 blur-3xl"
       />
 
       <motion.svg
-        viewBox="0 0 460 580"
+        viewBox="0 0 640 580"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className={cn(
-          "w-full h-auto drop-shadow-[0_24px_48px_rgba(0,0,0,0.45)]",
-          compact && "max-w-[300px]"
+          "w-full h-auto drop-shadow-[0_24px_48px_rgba(0,0,0,0.48)]",
+          compact && "max-w-[320px]"
         )}
-        animate={
-          animate
-            ? {
-                y: [0, -6, 0],
-              }
-            : undefined
-        }
+        animate={animate ? { y: [0, -7, 0] } : undefined}
         transition={{
-          duration: 7,
+          duration: 7.5,
           repeat: Infinity,
           ease: "easeInOut",
         }}
         role="img"
-        aria-label="Ilustrasi Gunungan Wayang Kulit Jawa Karang Taruna SEMAR"
+        aria-label="Ilustrasi Triple Gunungan Wayang Kulit Jawa Karang Taruna SEMAR"
       >
         <defs>
-          <linearGradient id="gununganGold" x1="230" y1="20" x2="230" y2="555" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#E6CFA3" />
-            <stop offset="45%" stopColor="#C5A46D" />
-            <stop offset="100%" stopColor="#9D7D47" />
+          <linearGradient id="tripleGold" x1="230" y1="20" x2="230" y2="560" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#EFE0BD" />
+            <stop offset="50%" stopColor="#C5A46D" />
+            <stop offset="100%" stopColor="#A68249" />
           </linearGradient>
-          <linearGradient id="gununganBody" x1="230" y1="30" x2="230" y2="540" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#1D473A" />
-            <stop offset="60%" stopColor="#123127" />
-            <stop offset="100%" stopColor="#0C211A" />
+          <linearGradient id="wingGold" x1="230" y1="20" x2="230" y2="560" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#F3EBDD" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#C5A46D" stopOpacity="0.65" />
           </linearGradient>
-          <radialGradient id="gununganHalo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(230 280) rotate(90) scale(230 180)">
-            <stop offset="0%" stopColor="#C5A46D" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#C5A46D" stopOpacity="0" />
-          </radialGradient>
         </defs>
 
-        {/* Sacred Background Halo Rings */}
-        <circle cx="230" cy="295" r="215" fill="url(#gununganHalo)" />
-        <circle cx="230" cy="295" r="204" stroke="#C5A46D" strokeOpacity="0.22" strokeWidth="1" strokeDasharray="4 6" />
-        <circle cx="230" cy="295" r="172" stroke="#C5A46D" strokeOpacity="0.14" strokeWidth="1" />
+        {/* Left Flanking Translucent Gunungan */}
+        <g transform="translate(-42, 42) rotate(-21 230 340) scale(0.84)" opacity="0.52">
+          <SingleGununganPaths goldFill="url(#wingGold)" darkFill="#123127" />
+        </g>
 
-        {/* Outer Carved Silhouette (Kayon) */}
-        <path
-          d="M230 24
-             C248 64, 272 95, 294 128
-             C306 146, 300 162, 314 178
-             C338 205, 355 232, 368 265
-             C376 286, 369 304, 382 324
-             C398 350, 404 388, 396 426
-             C388 464, 368 492, 344 514
-             L116 514
-             C92 492, 72 464, 64 426
-             C56 388, 62 350, 78 324
-             C91 304, 84 286, 92 265
-             C105 232, 122 205, 146 178
-             C160 162, 154 146, 166 128
-             C188 95, 212 64, 230 24 Z"
-          fill="url(#gununganBody)"
-          stroke="url(#gununganGold)"
-          strokeWidth="2.8"
-        />
+        {/* Right Flanking Translucent Gunungan */}
+        <g transform="translate(222, 42) rotate(21 230 340) scale(0.84)" opacity="0.52">
+          <SingleGununganPaths goldFill="url(#wingGold)" darkFill="#123127" />
+        </g>
 
-        {/* Inner Filigree Border */}
-        <path
-          d="M230 44
-             C246 80, 268 110, 286 140
-             C315 186, 346 232, 362 290
-             C378 348, 386 410, 364 458
-             C352 482, 336 496, 324 503
-             L136 503
-             C124 496, 108 482, 96 458
-             C74 410, 82 348, 98 290
-             C114 232, 145 186, 174 140
-             C192 110, 214 80, 230 44 Z"
-          stroke="url(#gununganGold)"
-          strokeOpacity="0.7"
-          strokeWidth="1.2"
-        />
-
-        {/* Pinnacle Flame / Mustaka */}
-        <path d="M230 16 L236 32 L230 44 L224 32 Z" fill="url(#gununganGold)" />
-        <circle cx="230" cy="64" r="5" fill="#183B30" stroke="url(#gununganGold)" strokeWidth="1.5" />
-
-        {/* Central Tree of Life (Kalpataru) Trunk */}
-        <path
-          d="M230 84 L230 392"
-          stroke="url(#gununganGold)"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M222 392 C222 342, 224 290, 230 220 C236 290, 238 342, 238 392 Z"
-          fill="url(#gununganGold)"
-          fillOpacity="0.22"
-        />
-
-        {/* Symmetrical Kalpataru Branches — Upper Tier */}
-        <path
-          d="M230 148 C208 134, 186 132, 168 148 C184 152, 204 158, 230 168"
-          stroke="url(#gununganGold)"
-          strokeWidth="1.7"
-          fill="#C5A46D"
-          fillOpacity="0.12"
-        />
-        <path
-          d="M230 148 C252 134, 274 132, 292 148 C276 152, 256 158, 230 168"
-          stroke="url(#gununganGold)"
-          strokeWidth="1.7"
-          fill="#C5A46D"
-          fillOpacity="0.12"
-        />
-
-        {/* Symmetrical Kalpataru Branches — Middle Tier */}
-        <path
-          d="M230 222 C194 196, 152 198, 128 228 C154 234, 186 238, 230 250"
-          stroke="url(#gununganGold)"
-          strokeWidth="1.9"
-          fill="#C5A46D"
-          fillOpacity="0.15"
-        />
-        <path
-          d="M230 222 C266 196, 308 198, 332 228 C306 234, 274 238, 230 250"
-          stroke="url(#gununganGold)"
-          strokeWidth="1.9"
-          fill="#C5A46D"
-          fillOpacity="0.15"
-        />
-
-        {/* Floral Scrollwork Spirals (Ukel) — Left & Right */}
-        <path
-          d="M168 206 C152 196, 138 208, 148 220 C155 228, 168 220, 164 212"
-          stroke="url(#gununganGold)"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-        />
-        <path
-          d="M292 206 C308 196, 322 208, 312 220 C305 228, 292 220, 296 212"
-          stroke="url(#gununganGold)"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-        />
-
-        {/* Symmetrical Kalpataru Branches — Lower Canopy */}
-        <path
-          d="M230 296 C182 262, 130 272, 102 312 C136 314, 180 318, 230 330"
-          stroke="url(#gununganGold)"
-          strokeWidth="2"
-          fill="#C5A46D"
-          fillOpacity="0.14"
-        />
-        <path
-          d="M230 296 C278 262, 330 272, 358 312 C324 314, 280 318, 230 330"
-          stroke="url(#gununganGold)"
-          strokeWidth="2"
-          fill="#C5A46D"
-          fillOpacity="0.14"
-        />
-
-        {/* Lotus & Leaf Medallions on Canopy */}
-        <circle cx="152" cy="296" r="10" stroke="url(#gununganGold)" strokeWidth="1.4" fill="#102A22" />
-        <circle cx="152" cy="296" r="3.5" fill="url(#gununganGold)" />
-        <circle cx="308" cy="296" r="10" stroke="url(#gununganGold)" strokeWidth="1.4" fill="#102A22" />
-        <circle cx="308" cy="296" r="3.5" fill="url(#gununganGold)" />
-
-        <circle cx="188" cy="182" r="7" stroke="url(#gununganGold)" strokeWidth="1.2" fill="#102A22" />
-        <circle cx="272" cy="182" r="7" stroke="url(#gununganGold)" strokeWidth="1.2" fill="#102A22" />
-
-        {/* Central Heart Emblem (Candra / Kuncup Teratai) */}
-        <path
-          d="M230 165 C245 182, 252 204, 230 226 C208 204, 215 182, 230 165 Z"
-          fill="#102A22"
-          stroke="url(#gununganGold)"
-          strokeWidth="1.8"
-        />
-        <circle cx="230" cy="196" r="5" fill="url(#gununganGold)" />
-
-        {/* Lower Pendopo / Gapura Temple Base */}
-        <path
-          d="M148 394 L230 344 L312 394 Z"
-          fill="#102A22"
-          stroke="url(#gununganGold)"
-          strokeWidth="2"
-        />
-        <path
-          d="M174 394 L230 360 L286 394"
-          stroke="url(#gununganGold)"
-          strokeOpacity="0.65"
-          strokeWidth="1.2"
-        />
-
-        {/* Gapura Pillars & Sanctuary Door */}
-        <rect
-          x="162"
-          y="394"
-          width="136"
-          height="94"
-          fill="#0F261E"
-          stroke="url(#gununganGold)"
-          strokeWidth="1.8"
-        />
-        <rect
-          x="198"
-          y="414"
-          width="64"
-          height="74"
-          rx="32"
-          fill="#183B30"
-          stroke="url(#gununganGold)"
-          strokeWidth="1.6"
-        />
-        <line x1="230" y1="414" x2="230" y2="488" stroke="url(#gununganGold)" strokeWidth="1.4" />
-        <circle cx="218" cy="454" r="3" fill="url(#gununganGold)" />
-        <circle cx="242" cy="454" r="3" fill="url(#gununganGold)" />
-
-        {/* Flanking Ornamental Wings at Base */}
-        <path
-          d="M162 436 C132 426, 114 446, 108 474 C126 474, 144 470, 162 464"
-          stroke="url(#gununganGold)"
-          strokeWidth="1.6"
-          fill="#C5A46D"
-          fillOpacity="0.14"
-        />
-        <path
-          d="M298 436 C328 426, 346 446, 352 474 C334 474, 316 470, 298 464"
-          stroke="url(#gununganGold)"
-          strokeWidth="1.6"
-          fill="#C5A46D"
-          fillOpacity="0.14"
-        />
-
-        {/* Pedestal / Lemahan Base */}
-        <rect
-          x="96"
-          y="506"
-          width="268"
-          height="16"
-          rx="4"
-          fill="#183B30"
-          stroke="url(#gununganGold)"
-          strokeWidth="1.8"
-        />
-        <rect
-          x="74"
-          y="522"
-          width="312"
-          height="12"
-          rx="4"
-          fill="#102A22"
-          stroke="url(#gununganGold)"
-          strokeWidth="1.6"
-        />
-        {/* Handle (Gapit) */}
-        <rect
-          x="224"
-          y="534"
-          width="12"
-          height="36"
-          rx="4"
-          fill="url(#gununganGold)"
-        />
+        {/* Center Hero Gunungan */}
+        <g transform="translate(90, 6)">
+          <SingleGununganPaths goldFill="url(#tripleGold)" darkFill="#0F231C" />
+        </g>
       </motion.svg>
     </motion.div>
   );

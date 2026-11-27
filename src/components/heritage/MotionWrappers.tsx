@@ -9,6 +9,8 @@ interface FadeInSectionProps {
   delay?: number;
 }
 
+const HERITAGE_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export function FadeInSection({
   children,
   className,
@@ -16,10 +18,10 @@ export function FadeInSection({
 }: FadeInSectionProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.75, delay, ease: HERITAGE_EASE }}
       className={className}
     >
       {children}
@@ -38,12 +40,13 @@ export function StaggerGrid({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.08 }}
+      viewport={{ once: true, amount: 0.06 }}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: 0.08,
+            staggerChildren: 0.09,
+            delayChildren: 0.04,
           },
         },
       }}
@@ -64,11 +67,12 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 18 },
+        hidden: { opacity: 0, y: 20, scale: 0.985 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+          scale: 1,
+          transition: { duration: 0.62, ease: HERITAGE_EASE },
         },
       }}
       className={className}

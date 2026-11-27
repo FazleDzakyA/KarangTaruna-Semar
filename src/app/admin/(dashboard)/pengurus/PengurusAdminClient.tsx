@@ -39,6 +39,9 @@ export function PengurusAdminClient({
     photo_url: "/images/placeholders/avatar-semar.svg",
     bio: "",
     phone: "",
+    whatsapp: "",
+    instagram_url: "",
+    tiktok_url: "",
     email: "",
     status: "aktif" as "aktif" | "nonaktif",
     joined_period: activePeriod,
@@ -56,6 +59,9 @@ export function PengurusAdminClient({
       photo_url: "/images/placeholders/avatar-semar.svg",
       bio: "",
       phone: "",
+      whatsapp: "",
+      instagram_url: "",
+      tiktok_url: "",
       email: "",
       status: "aktif",
       joined_period: activePeriod,
@@ -76,6 +82,9 @@ export function PengurusAdminClient({
       photo_url: row.member.photo_url || "/images/placeholders/avatar-semar.svg",
       bio: row.member.bio,
       phone: row.member.phone || "",
+      whatsapp: row.member.whatsapp || "",
+      instagram_url: row.member.instagram_url || "",
+      tiktok_url: row.member.tiktok_url || "",
       email: row.member.email || "",
       status: row.member.status,
       joined_period: row.member.joined_period,
@@ -210,7 +219,7 @@ export function PengurusAdminClient({
           <GitBranch className="h-5 w-5 text-gold" />
           <div>
             <h2 className="font-serif text-xl font-semibold text-forest">
-              Struktur Garis Koordinasi (10 Jabatan)
+              Struktur Garis Koordinasi (4 Inti & 7 Bidang)
             </h2>
             <p className="text-xs text-charcoal/70">
               Sesuaikan atasan koordinasi langsung untuk setiap jabatan pengurus inti dan bidang.
@@ -336,6 +345,39 @@ export function PengurusAdminClient({
               className="w-full rounded-xl border border-gold/40 bg-parchment/35 px-3.5 py-2 text-sm"
             />
           </label>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label className="space-y-1">
+              <span className="text-xs font-semibold text-forest">No. WhatsApp</span>
+              <input
+                type="text"
+                placeholder="0812xxxx / 62812xxxx"
+                value={form.whatsapp}
+                onChange={(e) => setForm({ ...form, whatsapp: e.target.value })}
+                className="w-full rounded-xl border border-gold/40 bg-parchment/35 px-3 py-2 text-xs"
+              />
+            </label>
+            <label className="space-y-1">
+              <span className="text-xs font-semibold text-forest">URL Instagram</span>
+              <input
+                type="url"
+                placeholder="https://instagram.com/username"
+                value={form.instagram_url}
+                onChange={(e) => setForm({ ...form, instagram_url: e.target.value })}
+                className="w-full rounded-xl border border-gold/40 bg-parchment/35 px-3 py-2 text-xs"
+              />
+            </label>
+            <label className="space-y-1">
+              <span className="text-xs font-semibold text-forest">URL TikTok</span>
+              <input
+                type="url"
+                placeholder="https://tiktok.com/@username"
+                value={form.tiktok_url}
+                onChange={(e) => setForm({ ...form, tiktok_url: e.target.value })}
+                className="w-full rounded-xl border border-gold/40 bg-parchment/35 px-3 py-2 text-xs"
+              />
+            </label>
+          </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4">
             <label className="inline-flex items-center gap-2 text-xs font-medium text-forest">

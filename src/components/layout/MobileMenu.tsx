@@ -116,7 +116,7 @@ export function MobileMenu({ open, onClose, departments }: MobileMenuProps) {
               {departments.length > 0 && (
                 <div className="pt-4 mt-4 border-t border-gold/15">
                   <p className="px-4 pb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold/80">
-                    Enam Bidang Organisasi
+                    Tujuh Bidang Organisasi
                   </p>
                   <div className="space-y-1">
                     {departments.map((dept) => (

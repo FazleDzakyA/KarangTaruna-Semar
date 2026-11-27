@@ -161,7 +161,7 @@ export function Navbar({ departments }: NavbarProps) {
                             Daftar Bidang
                           </p>
                           <p className="text-xs text-parchment/75">
-                            Enam pilar gerak pemuda SEMAR
+                            Tujuh pilar gerak pemuda SEMAR
                           </p>
                         </Link>
                         <div className="my-1.5 border-t border-gold/15" />

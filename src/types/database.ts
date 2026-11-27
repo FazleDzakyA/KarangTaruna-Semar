@@ -86,6 +86,9 @@ export interface Member {
   photo_url: string | null;
   bio: string;
   phone: string | null;
+  whatsapp: string | null;
+  instagram_url: string | null;
+  tiktok_url: string | null;
   email: string | null;
   status: MemberStatus;
   joined_period: string;

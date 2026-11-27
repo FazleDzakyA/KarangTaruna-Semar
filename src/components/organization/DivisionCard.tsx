@@ -11,7 +11,7 @@ interface DivisionCardProps {
 
 export function DivisionCard({ department, index }: DivisionCardProps) {
   return (
-    <article className="group relative flex flex-col justify-between rounded-2xl bg-warm-white border border-gold/30 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_18px_40px_rgba(24,59,48,0.10)]">
+    <article className="group relative h-full flex flex-col justify-between rounded-2xl bg-warm-white border border-gold/30 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_18px_40px_rgba(24,59,48,0.10)]">
       <div>
         <div className="flex items-center justify-between gap-4 mb-5">
           <div className="h-12 w-12 rounded-xl bg-forest text-gold flex items-center justify-center border border-gold/30 group-hover:bg-deep-forest transition-colors">

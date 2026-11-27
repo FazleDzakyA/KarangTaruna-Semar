@@ -8,6 +8,7 @@ import {
   StaggerGrid,
   StaggerItem,
 } from "@/components/heritage/MotionWrappers";
+import { cn } from "@/lib/utils";
 import type { Department } from "@/types/database";
 
 export function DivisionSection({
@@ -22,7 +23,7 @@ export function DivisionSection({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <SectionHeading
               eyebrow="Bidang Organisasi"
-              title="Enam Pilar Penggerak SEMAR."
+              title="Tujuh Pilar Penggerak SEMAR."
               description="Setiap bidang memiliki fokus pengabdian dan ruang kolaborasi agar program kepemudaan berjalan terarah dan berdampak."
             />
             <Link
@@ -35,12 +36,20 @@ export function DivisionSection({
           </div>
         </FadeInSection>
 
-        <StaggerGrid className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {departments.map((dept, index) => (
-            <StaggerItem key={dept.id}>
-              <DivisionCard department={dept} index={index} />
-            </StaggerItem>
-          ))}
+        <StaggerGrid className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+          {departments.map((dept, index) => {
+            const spanClass =
+              departments.length === 7 && index >= 3
+                ? "lg:col-span-3"
+                : departments.length === 7 && index < 3
+                ? "lg:col-span-4"
+                : "lg:col-span-4";
+            return (
+              <StaggerItem key={dept.id} className={cn("h-full", spanClass)}>
+                <DivisionCard department={dept} index={index} />
+              </StaggerItem>
+            );
+          })}
         </StaggerGrid>
       </div>
     </section>

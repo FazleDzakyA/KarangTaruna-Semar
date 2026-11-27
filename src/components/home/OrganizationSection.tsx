@@ -31,7 +31,7 @@ export function OrganizationSection({
             <SectionHeading
               eyebrow={`Pengurus Inti · Periode ${activePeriod}`}
               title="Satu Wadah, Banyak Kontribusi."
-              description="Sinergi kepemimpinan pengurus inti bersama enam bidang organisasi dalam menggerakkan potensi pemuda Kelurahan Mangunsari Asri."
+              description="Sinergi kepemimpinan pengurus inti bersama tujuh bidang organisasi dalam menggerakkan potensi pemuda Kelurahan Mangunsari Asri. Klik kartu pengurus untuk melihat profil lengkap & kontak."
             />
             <Link
               href="/struktur-organisasi"

@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Struktur Organisasi",
   description:
-    "Susunan Pengurus Inti dan Koordinator Enam Bidang Karang Taruna SEMAR Kelurahan Mangunsari Asri.",
+    "Susunan Pengurus Inti dan Koordinator Tujuh Bidang Karang Taruna SEMAR Kelurahan Mangunsari Asri.",
 };
 
 export default async function StrukturOrganisasiPage() {
@@ -35,7 +35,7 @@ export default async function StrukturOrganisasiPage() {
       <PageBanner
         eyebrow={`Kepengurusan Periode ${org.active_period}`}
         title="Struktur Organisasi"
-        description="Tata kelola kepemimpinan kolektif Karang Taruna SEMAR yang terdiri dari 4 Pengurus Inti dan 6 Bidang Organisasi."
+        description="Tata kelola kepemimpinan kolektif Karang Taruna SEMAR yang terdiri dari 4 Pengurus Inti dan 7 Bidang Organisasi. Klik kartu pengurus untuk melihat profil lengkap serta kontak WhatsApp, Instagram, dan TikTok."
         breadcrumbs={[
           { label: "Beranda", href: "/" },
           { label: "Struktur Organisasi" },
@@ -84,7 +84,7 @@ export default async function StrukturOrganisasiPage() {
           <div className="space-y-6">
             <div>
               <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-                Enam Bidang Pelaksana
+                Tujuh Bidang Pelaksana
               </span>
               <h2 className="font-serif text-3xl font-semibold text-forest mt-1">
                 Koordinator Bidang Organisasi
