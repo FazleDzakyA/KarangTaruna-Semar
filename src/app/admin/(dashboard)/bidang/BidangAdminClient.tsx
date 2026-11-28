@@ -1,11 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import { Pencil, Plus } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import { DataTable, type ColumnDef } from "@/components/admin/DataTable";
 import { FormDialog } from "@/components/admin/FormDialog";
+import { ConfirmDialog } from "@/components/admin/ConfirmDialog";
 import { StatusBadge } from "@/components/admin/StatusBadge";
-import { upsertDepartmentAction } from "@/app/actions/admin";
+import {
+  deleteDepartmentAction,
+  upsertDepartmentAction,
+} from "@/app/actions/admin";
 import { slugify } from "@/lib/utils";
 import type { Department } from "@/types/database";
 
@@ -16,6 +20,7 @@ export function BidangAdminClient({
 }) {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<Department | null>(null);
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -72,8 +77,8 @@ export function BidangAdminClient({
     try {
       const res = await upsertDepartmentAction({
         ...(editingId ? { id: editingId } : {}),
-        name: form.name,
-        slug: form.slug || slugify(form.name),
+        name: form.name.trim(),
+        slug: (form.slug || slugify(form.name)).trim(),
         short_description: form.short_description,
         description: form.description,
         duties: form.dutiesText
@@ -93,6 +98,20 @@ export function BidangAdminClient({
         return;
       }
       setDialogOpen(false);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!deleteTarget) return;
+    setSaving(true);
+    try {
+      const res = await deleteDepartmentAction(deleteTarget.id);
+      if (!res.ok && res.error) {
+        setErrorMsg(res.error);
+      }
+      setDeleteTarget(null);
     } finally {
       setSaving(false);
     }
@@ -137,14 +156,24 @@ export function BidangAdminClient({
       key: "actions",
       header: "Aksi",
       render: (d) => (
-        <button
-          type="button"
-          onClick={() => openEdit(d)}
-          className="p-2 rounded-lg border border-gold/35 text-forest hover:bg-forest hover:text-gold transition-colors"
-          aria-label={`Edit ${d.name}`}
-        >
-          <Pencil className="h-3.5 w-3.5" />
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => openEdit(d)}
+            className="p-2 rounded-lg border border-gold/35 text-forest hover:bg-forest hover:text-gold transition-colors"
+            aria-label={`Edit ${d.name}`}
+          >
+            <Pencil className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setDeleteTarget(d)}
+            className="p-2 rounded-lg border border-red-200 text-red-700 hover:bg-red-700 hover:text-white transition-colors"
+            aria-label={`Hapus ${d.name}`}
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+          </button>
+        </div>
       ),
     },
   ];
@@ -220,11 +249,12 @@ export function BidangAdminClient({
                 className="w-full rounded-xl border border-gold/40 bg-parchment/35 px-3.5 py-2 text-sm"
               >
                 <option value="HeartHandshake">HeartHandshake (Sosial)</option>
-                <option value="Sparkles">Sparkles (Seni & Olahraga)</option>
+                <option value="Sparkles">Sparkles (Seni, Olahraga & Kerohanian)</option>
                 <option value="Megaphone">Megaphone (Humas)</option>
                 <option value="Wrench">Wrench (Perkab)</option>
                 <option value="Store">Store (Ekonomi Kreatif)</option>
-                <option value="Camera">Camera (Kerohanian & Medkom)</option>
+                <option value="Camera">Camera (Media Komunikasi)</option>
+                <option value="Users">Users (Umum)</option>
               </select>
             </label>
 
@@ -293,6 +323,15 @@ export function BidangAdminClient({
             />
           </label>
 
+          <label className="inline-flex items-center gap-2 text-xs font-medium text-forest">
+            <input
+              type="checkbox"
+              checked={form.is_active}
+              onChange={(e) => setForm({ ...form, is_active: e.target.checked })}
+            />
+            <span>Aktifkan dan tampilkan di halaman publik</span>
+          </label>
+
           <div className="flex justify-end gap-3 pt-2">
             <button
               type="button"
@@ -311,6 +350,15 @@ export function BidangAdminClient({
           </div>
         </form>
       </FormDialog>
+
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title={`Hapus Bidang "${deleteTarget?.name ?? ""}"?`}
+        description="Bidang beserta program kerja yang terhubung dengannya akan dihapus permanen. Lanjutkan?"
+        loading={saving}
+        onConfirm={handleDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

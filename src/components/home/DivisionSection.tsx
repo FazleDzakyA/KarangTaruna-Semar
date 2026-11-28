@@ -43,6 +43,8 @@ export function DivisionSection({
                 ? "lg:col-span-3"
                 : departments.length === 7 && index < 3
                 ? "lg:col-span-4"
+                : departments.length % 4 === 0
+                ? "lg:col-span-3"
                 : "lg:col-span-4";
             return (
               <StaggerItem key={dept.id} className={cn("h-full", spanClass)}>

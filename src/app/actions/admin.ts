@@ -17,6 +17,7 @@ import {
   memberSchema,
   newsSchema,
   organizationProfileSchema,
+  positionSchema,
   programSchema,
 } from "@/lib/validations/schemas";
 import { slugify } from "@/lib/utils";
@@ -248,15 +249,34 @@ export async function upsertMemberAction(
           .eq("id", payload.id);
         if (error) return { ok: false, error: error.message };
 
-        await supabase
+        const { data: existingAsg } = await supabase
           .from("member_assignments")
-          .update({
+          .select("id")
+          .eq("member_id", payload.id)
+          .limit(1)
+          .maybeSingle();
+
+        if (existingAsg) {
+          await supabase
+            .from("member_assignments")
+            .update({
+              position_id: parsed.data.position_id,
+              department_id: parsed.data.department_id || null,
+              is_coordinator: parsed.data.is_coordinator,
+              is_active: parsed.data.status === "aktif",
+            })
+            .eq("id", existingAsg.id);
+        } else {
+          await supabase.from("member_assignments").insert({
+            member_id: payload.id,
             position_id: parsed.data.position_id,
             department_id: parsed.data.department_id || null,
+            period: parsed.data.joined_period,
             is_coordinator: parsed.data.is_coordinator,
             is_active: parsed.data.status === "aktif",
-          })
-          .eq("member_id", payload.id);
+            sort_order: 99,
+          });
+        }
       } else {
         const { data: inserted, error } = await supabase
           .from("members")
@@ -433,6 +453,115 @@ export async function updatePositionHierarchyAction(
   return { ok: true, message: "Garis koordinasi diperbarui." };
 }
 
+export async function upsertPositionAction(
+  payload: Record<string, unknown> & { id?: string }
+): Promise<ActionResult> {
+  const session = await getAdminSession();
+  if (!session || !hasRequiredRole(session.role, "admin")) {
+    return { ok: false, error: "Akses ditolak. Memerlukan peran Admin." };
+  }
+
+  const parsed = positionSchema.safeParse({
+    ...payload,
+    sort_order: Number(payload.sort_order || 1),
+  });
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message || "Data jabatan struktur tidak valid.",
+    };
+  }
+
+  const now = new Date().toISOString();
+  const id = payload.id || `pos-${Date.now()}`;
+  const row = {
+    title: parsed.data.title,
+    category: parsed.data.category,
+    department_id: parsed.data.department_id || null,
+    parent_position_id: parsed.data.parent_position_id || null,
+    sort_order: parsed.data.sort_order,
+    description: parsed.data.description || "",
+  };
+
+  if (isSupabaseConfigured()) {
+    const supabase = await createServerSupabaseClient();
+    if (supabase) {
+      if (payload.id) {
+        const { error } = await supabase
+          .from("positions")
+          .update(row)
+          .eq("id", payload.id);
+        if (error) return { ok: false, error: error.message };
+      } else {
+        const { error } = await supabase.from("positions").insert(row);
+        if (error) return { ok: false, error: error.message };
+      }
+    }
+  } else {
+    const store = getLocalStore();
+    const idx = store.positions.findIndex((p) => p.id === payload.id);
+    if (idx >= 0) {
+      store.positions[idx] = {
+        ...store.positions[idx],
+        ...row,
+        updated_at: now,
+      };
+    } else {
+      store.positions.push({
+        id,
+        ...row,
+        created_at: now,
+        updated_at: now,
+      });
+    }
+  }
+
+  await recordAudit(
+    session.fullName,
+    session.isDemoMode ? null : session.userId,
+    payload.id ? "UPDATE" : "CREATE",
+    "positions",
+    id,
+    `${payload.id ? "Memperbarui" : "Menambahkan"} jabatan struktur: ${row.title}`
+  );
+  revalidateAllPublic();
+  revalidatePath("/admin/pengurus");
+  return { ok: true, message: "Jabatan struktur berhasil disimpan." };
+}
+
+export async function deletePositionAction(id: string): Promise<ActionResult> {
+  const session = await getAdminSession();
+  if (!session || !hasRequiredRole(session.role, "admin")) {
+    return { ok: false, error: "Akses ditolak. Memerlukan peran Admin." };
+  }
+
+  if (isSupabaseConfigured()) {
+    const supabase = await createServerSupabaseClient();
+    if (supabase) {
+      const { error } = await supabase.from("positions").delete().eq("id", id);
+      if (error) return { ok: false, error: error.message };
+    }
+  } else {
+    const store = getLocalStore();
+    store.positions = store.positions
+      .filter((p) => p.id !== id)
+      .map((p) => (p.parent_position_id === id ? { ...p, parent_position_id: null } : p));
+    store.assignments = store.assignments.filter((a) => a.position_id !== id);
+  }
+
+  await recordAudit(
+    session.fullName,
+    session.isDemoMode ? null : session.userId,
+    "DELETE",
+    "positions",
+    id,
+    "Menghapus jabatan dari struktur organisasi"
+  );
+  revalidateAllPublic();
+  revalidatePath("/admin/pengurus");
+  return { ok: true, message: "Jabatan struktur berhasil dihapus." };
+}
+
 // ============================================================================
 // DEPARTMENTS (BIDANG)
 // ============================================================================
@@ -496,6 +625,44 @@ export async function upsertDepartmentAction(
   revalidateAllPublic();
   revalidatePath("/admin/bidang");
   return { ok: true, message: "Data bidang berhasil disimpan." };
+}
+
+export async function deleteDepartmentAction(id: string): Promise<ActionResult> {
+  const session = await getAdminSession();
+  if (!session || !hasRequiredRole(session.role, "admin")) {
+    return { ok: false, error: "Akses ditolak. Memerlukan peran Admin." };
+  }
+
+  if (isSupabaseConfigured()) {
+    const supabase = await createServerSupabaseClient();
+    if (supabase) {
+      const { error } = await supabase.from("departments").delete().eq("id", id);
+      if (error) return { ok: false, error: error.message };
+    }
+  } else {
+    const store = getLocalStore();
+    store.departments = store.departments.filter((d) => d.id !== id);
+    store.positions = store.positions.map((p) =>
+      p.department_id === id ? { ...p, department_id: null } : p
+    );
+    store.assignments = store.assignments.map((a) =>
+      a.department_id === id ? { ...a, department_id: null } : a
+    );
+    store.programs = store.programs.filter((p) => p.department_id !== id);
+  }
+
+  await recordAudit(
+    session.fullName,
+    session.isDemoMode ? null : session.userId,
+    "DELETE",
+    "departments",
+    id,
+    "Menghapus bidang organisasi"
+  );
+  revalidateAllPublic();
+  revalidatePath("/admin/bidang");
+  revalidatePath("/admin/pengurus");
+  return { ok: true, message: "Bidang organisasi berhasil dihapus." };
 }
 
 // ============================================================================

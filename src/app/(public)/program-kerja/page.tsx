@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Program Kerja",
   description:
-    "Daftar program kerja Karang Taruna SEMAR Kelurahan Mangunsari Asri lintas enam bidang.",
+    "Daftar program kerja Karang Taruna SEMAR Kelurahan Mangunsari Asri lintas tujuh bidang.",
 };
 
 export default async function ProgramKerjaPage() {
@@ -23,7 +23,7 @@ export default async function ProgramKerjaPage() {
       <PageBanner
         eyebrow="Aksi Nyata Pemuda"
         title="Program Kerja SEMAR"
-        description="Rangkaian program kerja terstruktur dari enam bidang organisasi yang dapat dipantau progres pelaksanaannya oleh masyarakat."
+        description="Rangkaian program kerja terstruktur dari seluruh bidang organisasi yang dapat dipantau progres pelaksanaannya oleh masyarakat."
         breadcrumbs={[
           { label: "Beranda", href: "/" },
           { label: "Program Kerja" },

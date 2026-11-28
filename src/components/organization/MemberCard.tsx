@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, MessageCircle, ArrowUpRight, Sparkles } from "lucide-react";
+import { X, ArrowUpRight, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { MemberAssignment } from "@/types/database";
 
@@ -15,15 +15,43 @@ interface MemberCardProps {
 }
 
 export function formatWhatsAppHref(raw: string | null | undefined): string | null {
-  if (!raw) return null;
-  if (raw.startsWith("http://") || raw.startsWith("https://")) return raw;
-  const digits = raw.replace(/\D/g, "");
+  if (!raw || !raw.trim()) return null;
+  const trimmed = raw.trim();
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) return trimmed;
+  const digits = trimmed.replace(/\D/g, "");
   if (!digits) return null;
   const normalized = digits.startsWith("0") ? `62${digits.slice(1)}` : digits;
   return `https://wa.me/${normalized}`;
 }
 
-export function InstagramIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+export function formatInstagramHref(raw: string | null | undefined): string | null {
+  if (!raw || !raw.trim()) return null;
+  const trimmed = raw.trim();
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) return trimmed;
+  const handle = trimmed.replace(/^@+/, "");
+  if (!handle) return null;
+  return `https://instagram.com/${handle}`;
+}
+
+export function formatTikTokHref(raw: string | null | undefined): string | null {
+  if (!raw || !raw.trim()) return null;
+  const trimmed = raw.trim();
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) return trimmed;
+  const handle = trimmed.replace(/^@+/, "");
+  if (!handle) return null;
+  return `https://tiktok.com/@${handle}`;
+}
+
+export function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      <path d="M9.5 9.5c.3 1.4 1.6 3.1 3.2 4 .6.3 1 .2 1.4-.2l.7-.7c.3-.3.7-.3 1-.1l1.2.8c.3.2.4.7.2 1-.4.8-1.2 1.3-2.1 1.2-2.6-.3-5.6-3.1-6.2-5.7-.2-.9.3-1.7 1.1-2.1.3-.2.8-.1 1 .2l.6 1.2c.1.3.1.7-.2 1l-.4.4" />
+    </svg>
+  );
+}
+
+export function InstagramIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
@@ -33,7 +61,7 @@ export function InstagramIcon({ className = "h-3.5 w-3.5" }: { className?: strin
   );
 }
 
-export function TikTokIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+export function TikTokIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
@@ -67,8 +95,8 @@ export function MemberCard({
 
   const photo = member.photo_url || "/images/placeholders/avatar-semar.svg";
   const waHref = formatWhatsAppHref(member.whatsapp);
-  const igHref = member.instagram_url || null;
-  const ttHref = member.tiktok_url || null;
+  const igHref = formatInstagramHref(member.instagram_url);
+  const ttHref = formatTikTokHref(member.tiktok_url);
 
   return (
     <>
@@ -139,7 +167,7 @@ export function MemberCard({
                 aria-label={`WhatsApp ${member.full_name}`}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gold/35 bg-parchment/60 text-forest hover:bg-forest hover:text-gold transition-colors"
               >
-                <MessageCircle className="h-3.5 w-3.5" />
+                <WhatsAppIcon className="h-4 w-4" />
               </a>
             )}
             {igHref && (
@@ -151,7 +179,7 @@ export function MemberCard({
                 aria-label={`Instagram ${member.full_name}`}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gold/35 bg-parchment/60 text-forest hover:bg-forest hover:text-gold transition-colors"
               >
-                <InstagramIcon />
+                <InstagramIcon className="h-4 w-4" />
               </a>
             )}
             {ttHref && (
@@ -163,7 +191,7 @@ export function MemberCard({
                 aria-label={`TikTok ${member.full_name}`}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gold/35 bg-parchment/60 text-forest hover:bg-forest hover:text-gold transition-colors"
               >
-                <TikTokIcon />
+                <TikTokIcon className="h-4 w-4" />
               </a>
             )}
           </div>
@@ -231,7 +259,7 @@ export function MemberCard({
                       {member.full_name}
                     </h2>
                     {member.nickname && (
-                      <p className="text-xs font-editorial italic text-gold-soft text-base">
+                      <p className="font-editorial italic text-gold-soft text-base">
                         Sapaan: {member.nickname}
                       </p>
                     )}
@@ -277,7 +305,7 @@ export function MemberCard({
                   </h3>
                   {!waHref && !igHref && !ttHref ? (
                     <p className="text-xs text-charcoal/65">
-                      Tautan WhatsApp, Instagram, dan TikTok belum ditambahkan oleh admin.
+                      Tautan WhatsApp, Instagram, atau TikTok belum ditambahkan oleh admin.
                     </p>
                   ) : (
                     <div className="flex flex-wrap gap-2.5">
@@ -288,7 +316,7 @@ export function MemberCard({
                           rel="noreferrer"
                           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest text-gold text-xs font-semibold hover:bg-deep-forest transition-colors"
                         >
-                          <MessageCircle className="h-4 w-4" />
+                          <WhatsAppIcon className="h-4 w-4" />
                           <span>WhatsApp</span>
                         </a>
                       )}

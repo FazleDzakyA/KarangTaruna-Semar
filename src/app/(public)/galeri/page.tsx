@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Dokumentasi dan Galeri",
   description:
-    "Arsip dokumentasi visual kegiatan pengabdian masyarakat, seni budaya, olahraga, kerohanian, dan ekonomi kreatif Karang Taruna SEMAR.",
+    "Arsip dokumentasi visual kegiatan pengabdian masyarakat, seni budaya, olahraga, kerohanian, ekonomi kreatif, dan media komunikasi Karang Taruna SEMAR.",
 };
 
 export default async function GaleriPage() {

@@ -3,12 +3,14 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { MessageCircle } from "lucide-react";
 import { BatikDivider } from "@/components/heritage/BatikDivider";
 import {
+  formatInstagramHref,
+  formatTikTokHref,
   formatWhatsAppHref,
   InstagramIcon,
   TikTokIcon,
+  WhatsAppIcon,
 } from "@/components/organization/MemberCard";
 import { cn } from "@/lib/utils";
 import type { MemberAssignment, Position } from "@/types/database";
@@ -41,12 +43,14 @@ export function OrganizationChart({
     const member = primary?.member;
     const photo = member?.photo_url || "/images/placeholders/avatar-semar.svg";
     const waHref = formatWhatsAppHref(member?.whatsapp);
+    const igHref = formatInstagramHref(member?.instagram_url);
+    const ttHref = formatTikTokHref(member?.tiktok_url);
 
     return (
       <div
         key={pos.id}
         className={cn(
-          "relative rounded-2xl border p-5 transition-all duration-300",
+          "relative h-full rounded-2xl border p-5 transition-all duration-300 flex flex-col justify-between",
           isApex
             ? "bg-gradient-to-br from-deep-forest via-forest to-deep-forest text-warm-white border-gold/70 shadow-[0_18px_40px_rgba(16,42,34,0.22)]"
             : "bg-warm-white text-charcoal border-gold/40 hover:border-gold hover:shadow-md"
@@ -105,10 +109,15 @@ export function OrganizationChart({
                 Bidang {primary.department.name} →
               </Link>
             )}
+            {holders.length > 1 && (
+              <p className="mt-1 text-[11px] opacity-75">
+                +{holders.length - 1} anggota lainnya
+              </p>
+            )}
           </div>
         </div>
 
-        {(waHref || member?.instagram_url || member?.tiktok_url) && (
+        {(waHref || igHref || ttHref) && (
           <div
             className={cn(
               "mt-3.5 pt-3 border-t flex items-center gap-2",
@@ -120,49 +129,49 @@ export function OrganizationChart({
                 href={waHref}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="WhatsApp"
+                aria-label={`WhatsApp ${member?.full_name ?? pos.title}`}
                 className={cn(
-                  "inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium transition-colors",
+                  "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors",
                   isApex
                     ? "bg-deep-forest/80 text-gold hover:bg-gold hover:text-deep-forest"
                     : "bg-parchment text-forest hover:bg-forest hover:text-gold"
                 )}
               >
-                <MessageCircle className="h-3 w-3" />
+                <WhatsAppIcon className="h-3.5 w-3.5" />
                 <span>WA</span>
               </a>
             )}
-            {member?.instagram_url && (
+            {igHref && (
               <a
-                href={member.instagram_url}
+                href={igHref}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Instagram"
+                aria-label={`Instagram ${member?.full_name ?? pos.title}`}
                 className={cn(
-                  "inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium transition-colors",
+                  "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors",
                   isApex
                     ? "bg-deep-forest/80 text-gold hover:bg-gold hover:text-deep-forest"
                     : "bg-parchment text-forest hover:bg-forest hover:text-gold"
                 )}
               >
-                <InstagramIcon className="h-3 w-3" />
+                <InstagramIcon className="h-3.5 w-3.5" />
                 <span>IG</span>
               </a>
             )}
-            {member?.tiktok_url && (
+            {ttHref && (
               <a
-                href={member.tiktok_url}
+                href={ttHref}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="TikTok"
+                aria-label={`TikTok ${member?.full_name ?? pos.title}`}
                 className={cn(
-                  "inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium transition-colors",
+                  "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors",
                   isApex
                     ? "bg-deep-forest/80 text-gold hover:bg-gold hover:text-deep-forest"
                     : "bg-parchment text-forest hover:bg-forest hover:text-gold"
                 )}
               >
-                <TikTokIcon className="h-3 w-3" />
+                <TikTokIcon className="h-3.5 w-3.5" />
                 <span>TikTok</span>
               </a>
             )}
@@ -199,53 +208,62 @@ export function OrganizationChart({
       )}
 
       {/* Soko Guru Vertical + Horizontal Connector Beam */}
-      <div className="hidden md:flex flex-col items-center" aria-hidden="true">
-        <div className="w-px h-7 bg-gold/65" />
-        <div className="w-2/3 h-px bg-gold/55" />
-        <div className="w-2/3 grid grid-cols-3">
-          <div className="flex justify-start">
-            <div className="w-px h-6 bg-gold/55" />
-          </div>
-          <div className="flex justify-center">
-            <div className="w-px h-6 bg-gold/55" />
-          </div>
-          <div className="flex justify-end">
-            <div className="w-px h-6 bg-gold/55" />
-          </div>
-        </div>
-      </div>
-
-      {/* Tier 2: Wakil Ketua, Sekretaris, Bendahara */}
       {intiLainnya.length > 0 && (
-        <div className="mt-4 md:mt-0 grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
-          {intiLainnya.map((pos) => renderPendopoNode(pos))}
-        </div>
+        <>
+          <div className="hidden md:flex flex-col items-center" aria-hidden="true">
+            <div className="w-px h-7 bg-gold/65" />
+            <div className="w-2/3 h-px bg-gold/55" />
+            <div className="w-2/3 grid grid-cols-3">
+              <div className="flex justify-start">
+                <div className="w-px h-6 bg-gold/55" />
+              </div>
+              <div className="flex justify-center">
+                <div className="w-px h-6 bg-gold/55" />
+              </div>
+              <div className="flex justify-end">
+                <div className="w-px h-6 bg-gold/55" />
+              </div>
+            </div>
+          </div>
+
+          {/* Tier 2: Wakil Ketua, Sekretaris, Bendahara */}
+          <div className="mt-4 md:mt-0 grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+            {intiLainnya.map((pos) => renderPendopoNode(pos))}
+          </div>
+        </>
       )}
 
       {/* Joglo Lintel Beam */}
-      <div className="my-8 space-y-2">
-        <BatikDivider variant="gold" />
-        <p className="text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-forest/75">
-          Garis Koordinasi Tujuh Bidang Organisasi
-        </p>
-      </div>
+      {bidangPositions.length > 0 && (
+        <>
+          <div className="my-8 space-y-2">
+            <BatikDivider variant="gold" />
+            <p className="text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-forest/75">
+              Garis Koordinasi {bidangPositions.length} Bidang Organisasi
+            </p>
+          </div>
 
-      {/* Tier 3: 7 Bidang Organisasi — Balanced 4 + 3 centered on desktop */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
-        {bidangPositions.map((pos, idx) => {
-          // First 4 span 3 cols (4 across), last 3 span 4 cols (3 across) for symmetric royal balance on 12-col desktop
-          const desktopSpan =
-            bidangPositions.length === 7 && idx >= 4
-              ? "lg:col-span-4"
-              : "lg:col-span-3";
+          {/* Tier 3: Bidang Organisasi */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
+            {bidangPositions.map((pos, idx) => {
+              const desktopSpan =
+                bidangPositions.length === 7 && idx >= 4
+                  ? "lg:col-span-4"
+                  : bidangPositions.length === 7
+                  ? "lg:col-span-3"
+                  : bidangPositions.length % 4 === 0
+                  ? "lg:col-span-3"
+                  : "lg:col-span-4";
 
-          return (
-            <div key={pos.id} className={desktopSpan}>
-              {renderPendopoNode(pos)}
-            </div>
-          );
-        })}
-      </div>
+              return (
+                <div key={pos.id} className={desktopSpan}>
+                  {renderPendopoNode(pos)}
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
     </div>
   );
 }

@@ -17,7 +17,7 @@ export default async function AdminPengurusPage() {
 
   const [org, structure] = await Promise.all([
     getOrganizationProfile(),
-    getOrganizationStructure(),
+    getOrganizationStructure(true),
   ]);
 
   return (
@@ -27,7 +27,7 @@ export default async function AdminPengurusPage() {
           Manajemen SDM & Struktur
         </p>
         <h1 className="font-serif text-3xl font-bold text-forest mt-1">
-          Kelola Pengurus & Jabatan
+          Kelola Pengurus & Struktur Jabatan
         </h1>
       </div>
 

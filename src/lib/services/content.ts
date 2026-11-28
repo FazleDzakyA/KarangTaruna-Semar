@@ -101,22 +101,25 @@ export async function getOrganizationProfile(): Promise<OrganizationProfile> {
   return getLocalStore().organizationProfile;
 }
 
-export async function getDepartments(): Promise<Department[]> {
+export async function getDepartments(includeInactive = false): Promise<Department[]> {
   if (isSupabaseConfigured()) {
     const supabase = await createServerSupabaseClient();
     if (supabase) {
-      const { data } = await supabase
+      let query = supabase
         .from("departments")
         .select("*")
-        .eq("is_active", true)
         .order("sort_order", { ascending: true });
+      if (!includeInactive) {
+        query = query.eq("is_active", true);
+      }
+      const { data } = await query;
       if (data && data.length > 0) {
         return data as Department[];
       }
     }
   }
   return [...getLocalStore().departments]
-    .filter((d) => d.is_active)
+    .filter((d) => (includeInactive ? true : d.is_active))
     .sort((a, b) => a.sort_order - b.sort_order);
 }
 
@@ -141,7 +144,7 @@ export async function getPositions(): Promise<Position[]> {
   return [...getLocalStore().positions].sort((a, b) => a.sort_order - b.sort_order);
 }
 
-export async function getOrganizationStructure(): Promise<{
+export async function getOrganizationStructure(includeInactive = false): Promise<{
   positions: Position[];
   members: Member[];
   assignments: MemberAssignment[];
@@ -150,14 +153,21 @@ export async function getOrganizationStructure(): Promise<{
   if (isSupabaseConfigured()) {
     const supabase = await createServerSupabaseClient();
     if (supabase) {
+      let memQuery = supabase.from("members").select("*");
+      let asgQuery = supabase
+        .from("member_assignments")
+        .select("*")
+        .order("sort_order", { ascending: true });
+
+      if (!includeInactive) {
+        memQuery = memQuery.eq("status", "aktif");
+        asgQuery = asgQuery.eq("is_active", true);
+      }
+
       const [posRes, memRes, asgRes, deptRes] = await Promise.all([
         supabase.from("positions").select("*").order("sort_order", { ascending: true }),
-        supabase.from("members").select("*").eq("status", "aktif"),
-        supabase
-          .from("member_assignments")
-          .select("*")
-          .eq("is_active", true)
-          .order("sort_order", { ascending: true }),
+        memQuery,
+        asgQuery,
         supabase.from("departments").select("*").order("sort_order", { ascending: true }),
       ]);
       if (posRes.data && memRes.data && asgRes.data && deptRes.data && posRes.data.length > 0) {
@@ -176,14 +186,18 @@ export async function getOrganizationStructure(): Promise<{
   }
 
   const store = getLocalStore();
-  const activeMembers = store.members.filter((m) => m.status === "aktif");
-  const activeAssignments = store.assignments.filter((a) => a.is_active);
+  const filteredMembers = includeInactive
+    ? store.members
+    : store.members.filter((m) => m.status === "aktif");
+  const filteredAssignments = includeInactive
+    ? store.assignments
+    : store.assignments.filter((a) => a.is_active);
   return {
     positions: [...store.positions].sort((a, b) => a.sort_order - b.sort_order),
-    members: activeMembers,
+    members: filteredMembers,
     assignments: hydrateAssignments(
-      activeAssignments,
-      activeMembers,
+      filteredAssignments,
+      filteredMembers,
       store.positions,
       store.departments
     ),

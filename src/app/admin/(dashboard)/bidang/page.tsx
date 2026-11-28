@@ -12,7 +12,7 @@ export default async function AdminBidangPage() {
     redirect("/admin");
   }
 
-  const departments = await getDepartments();
+  const departments = await getDepartments(true);
 
   return (
     <div className="space-y-6">

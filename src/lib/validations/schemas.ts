@@ -40,6 +40,15 @@ export const memberSchema = z.object({
   is_coordinator: z.boolean().default(false),
 });
 
+export const positionSchema = z.object({
+  title: z.string().min(2, "Nama jabatan wajib diisi"),
+  category: z.enum(["pengurus_inti", "bidang"]),
+  department_id: z.string().nullable().optional(),
+  parent_position_id: z.string().nullable().optional(),
+  sort_order: z.number().int().min(1),
+  description: z.string().default(""),
+});
+
 export const departmentSchema = z.object({
   name: z.string().min(2, "Nama bidang wajib diisi"),
   slug: z.string().min(2, "Slug wajib diisi"),
